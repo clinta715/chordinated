@@ -1,0 +1,9 @@
+{
+  "version": "1.0",
+  "build_timestamp": "2025-09-26T08:18:55.475615",
+  "archive_path": "dist\\chordmaster-v1.0_20250926_080338.zip",
+  "archive_size": 67846322,
+  "platform": "win32",
+  "python_version": "3.13.7",
+  "build_command": "build_release.py --format zip --output-dir dist"
+}

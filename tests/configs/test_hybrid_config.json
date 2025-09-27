@@ -1,0 +1,60 @@
+{
+  "vectorizer_type": "qwen",
+  "vectorizer_config": {
+    "qwen_config": {
+      "base_url": "http://127.0.0.1:11434/v1",
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "api_key": null,
+      "timeout": 60.0,
+      "max_retries": 5,
+      "batch_size": 10,
+      "rate_limit_per_minute": 30,
+      "max_sequence_length": 512,
+      "include_chord_names": true,
+      "include_chord_qualities": true,
+      "include_key_info": true,
+      "include_tempo_info": true,
+      "include_rhythm_info": true,
+      "include_metadata": true,
+      "normalize_vectors": true,
+      "embedding_dim": 1024,
+      "retry_on_failure": true,
+      "max_retry_delay": 10.0,
+      "exponential_backoff": true
+    }
+  },
+  "database_provider": "qdrant",
+  "database_config": {
+    "qdrant_config": {
+      "url": "http://127.0.0.1:6333",
+      "collection_name": "hybrid_embeddings",
+      "vector_size": 1078,
+      "batch_size": 100,
+      "max_retries": 3,
+      "timeout": 30,
+      "hnsw_m": 32,
+      "hnsw_ef_construct": 400,
+      "hnsw_ef": 128,
+      "max_segment_size": 100000,
+      "default_segment_number": 5
+    }
+  },
+  "test_metadata": {
+    "description": "Test configuration for hybrid embeddings (Qwen 1024D + Traditional 54D = 1078D)",
+    "version": "1.0.0",
+    "created": "2025-09-24T01:20:00Z",
+    "qwen_embedding_dim": 1024,
+    "traditional_embedding_dim": 54,
+    "hybrid_embedding_dim": 1078,
+    "max_sequence_length": 512,
+    "batch_size": 10,
+    "supported_operations": [
+      "vectorize_midi_files",
+      "vectorize_chord_sequences",
+      "hybrid_embeddings",
+      "similarity_search",
+      "batch_processing",
+      "provider_specific_search"
+    ]
+  }
+}

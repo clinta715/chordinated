@@ -1,0 +1,353 @@
+{
+  "ui_config": {
+    "version": "1.0.0",
+    "description": "Main UI component definitions for ChordMaster GUI",
+    "components": {
+      "main_layout": {
+        "type": "layout",
+        "name": "main_layout",
+        "label": "Main Application Layout",
+        "description": "Primary layout structure for the ChordMaster interface",
+        "layout_type": "sidebar_main",
+        "sidebar_width": 320,
+        "main_content_width": "flex",
+        "responsive": {
+          "mobile": {
+            "sidebar_width": 280,
+            "layout_type": "stacked"
+          },
+          "tablet": {
+            "sidebar_width": 300,
+            "layout_type": "sidebar_main"
+          }
+        }
+      },
+      "parameter_controls": {
+        "type": "accordion_group",
+        "name": "parameter_controls",
+        "label": "Parameter Controls",
+        "description": "Dynamic parameter control panel",
+        "categories": [
+          {
+            "name": "generation",
+            "label": "Generation Parameters",
+            "description": "Parameters for chord progression generation",
+            "default_expanded": true,
+            "icon": "music_note",
+            "order": 1,
+            "controls": [
+              "length",
+              "complexity",
+              "key",
+              "mode",
+              "randomness",
+              "tempo",
+              "time_signature"
+            ]
+          },
+          {
+            "name": "harmony",
+            "label": "Harmonic Settings",
+            "description": "Advanced harmonic configuration",
+            "default_expanded": false,
+            "icon": "tune",
+            "order": 2,
+            "controls": [
+              "enable_extensions",
+              "preferred_extensions",
+              "avoid_dissonance",
+              "voice_leading_strictness"
+            ]
+          },
+          {
+            "name": "rhythm",
+            "label": "Rhythmic Settings",
+            "description": "Rhythm and timing parameters",
+            "default_expanded": false,
+            "icon": "timeline",
+            "order": 3,
+            "controls": [
+              "rhythm_complexity",
+              "syncopation_level",
+              "groove_template"
+            ]
+          }
+        ]
+      },
+      "file_upload_zone": {
+        "type": "file_upload",
+        "name": "file_upload_zone",
+        "label": "MIDI File Upload",
+        "description": "Drag and drop zone for MIDI files",
+        "accepted_types": [".mid", ".midi"],
+        "max_files": 10,
+        "max_file_size_mb": 50,
+        "allow_multiple": true,
+        "show_preview": true,
+        "auto_process": true
+      },
+      "similarity_visualization": {
+        "type": "visualization",
+        "name": "similarity_visualization",
+        "label": "Similarity Analysis",
+        "description": "Interactive visualization of chord progression similarities",
+        "visualization_type": "network_graph",
+        "default_layout": "force_directed",
+        "interactive": true,
+        "zoomable": true,
+        "export_formats": ["png", "svg", "json"],
+        "controls": {
+          "threshold_slider": {
+            "type": "range",
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01,
+            "default": 0.3
+          },
+          "layout_selector": {
+            "type": "select",
+            "options": ["force_directed", "circular", "hierarchical", "grid"],
+            "default": "force_directed"
+          },
+          "color_scheme": {
+            "type": "select",
+            "options": ["similarity", "key", "complexity", "length"],
+            "default": "similarity"
+          }
+        }
+      },
+      "results_grid": {
+        "type": "data_grid",
+        "name": "results_grid",
+        "label": "Search Results",
+        "description": "Grid display of similarity search results",
+        "columns": [
+          {
+            "key": "filename",
+            "label": "File Name",
+            "sortable": true,
+            "filterable": true,
+            "width": "flex"
+          },
+          {
+            "key": "similarity_score",
+            "label": "Similarity",
+            "sortable": true,
+            "filterable": true,
+            "width": 120,
+            "format": "percentage"
+          },
+          {
+            "key": "key",
+            "label": "Key",
+            "sortable": true,
+            "filterable": true,
+            "width": 80
+          },
+          {
+            "key": "mode",
+            "label": "Mode",
+            "sortable": true,
+            "filterable": true,
+            "width": 100
+          },
+          {
+            "key": "length",
+            "label": "Length",
+            "sortable": true,
+            "filterable": true,
+            "width": 80
+          },
+          {
+            "key": "complexity",
+            "label": "Complexity",
+            "sortable": true,
+            "filterable": true,
+            "width": 100
+          }
+        ],
+        "pagination": {
+          "enabled": true,
+          "page_size": 20,
+          "show_size_selector": true,
+          "size_options": [10, 20, 50, 100]
+        },
+        "selection": {
+          "mode": "multiple",
+          "show_select_all": true,
+          "max_selections": null
+        },
+        "sorting": {
+          "default_column": "similarity_score",
+          "default_order": "desc"
+        }
+      },
+      "filter_panel": {
+        "type": "filter_group",
+        "name": "filter_panel",
+        "label": "Filters",
+        "description": "Advanced filtering options",
+        "collapsible": true,
+        "default_collapsed": false,
+        "filters": [
+          {
+            "name": "key_filter",
+            "type": "multi_select",
+            "label": "Filter by Key",
+            "description": "Select one or more keys to include",
+            "options": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+            "default": [],
+            "required": false
+          },
+          {
+            "name": "mode_filter",
+            "type": "select",
+            "label": "Filter by Mode",
+            "description": "Filter by musical mode",
+            "options": ["major", "minor", "dorian", "phrygian", "lydian", "mixolydian", "locrian", "harmonic_minor", "melodic_minor"],
+            "default": "all",
+            "required": false
+          },
+          {
+            "name": "similarity_range",
+            "type": "range_slider",
+            "label": "Similarity Range",
+            "description": "Set minimum and maximum similarity scores",
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01,
+            "default": [0.0, 1.0],
+            "required": false
+          },
+          {
+            "name": "length_range",
+            "type": "range_slider",
+            "label": "Progression Length",
+            "description": "Filter by chord progression length",
+            "min": 1,
+            "max": 64,
+            "step": 1,
+            "default": [1, 64],
+            "required": false
+          },
+          {
+            "name": "complexity_range",
+            "type": "range_slider",
+            "label": "Complexity Range",
+            "description": "Filter by harmonic complexity",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "default": [1, 5],
+            "required": false
+          }
+        ]
+      },
+      "progress_tracker": {
+        "type": "progress",
+        "name": "progress_tracker",
+        "label": "Operation Progress",
+        "description": "Shows progress of long-running operations",
+        "show_percentage": true,
+        "show_eta": true,
+        "show_cancel_button": true,
+        "allow_minimize": true
+      },
+      "export_controls": {
+        "type": "button_group",
+        "name": "export_controls",
+        "label": "Export Options",
+        "description": "Export data and results",
+        "buttons": [
+          {
+            "name": "export_midi",
+            "label": "Export MIDI",
+            "description": "Export selected progressions as MIDI files",
+            "icon": "music_note",
+            "action": "export_midi",
+            "enabled": "has_selections"
+          },
+          {
+            "name": "export_csv",
+            "label": "Export CSV",
+            "description": "Export data as CSV spreadsheet",
+            "icon": "table_chart",
+            "action": "export_csv",
+            "enabled": "always"
+          },
+          {
+            "name": "export_json",
+            "label": "Export JSON",
+            "description": "Export detailed data as JSON",
+            "icon": "code",
+            "action": "export_json",
+            "enabled": "always"
+          },
+          {
+            "name": "export_visualization",
+            "label": "Export Visualization",
+            "description": "Export similarity graph as image",
+            "icon": "image",
+            "action": "export_visualization",
+            "enabled": "has_visualization"
+          }
+        ]
+      }
+    },
+    "layouts": {
+      "sidebar_main": {
+        "type": "sidebar_main",
+        "sidebar_sections": [
+          "file_upload_zone",
+          "parameter_controls",
+          "filter_panel",
+          "export_controls"
+        ],
+        "main_sections": [
+          "similarity_visualization",
+          "results_grid"
+        ]
+      },
+      "full_width": {
+        "type": "full_width",
+        "sections": [
+          "progress_tracker"
+        ]
+      }
+    },
+    "themes": {
+      "default": {
+        "primary_color": "#1976d2",
+        "secondary_color": "#dc004e",
+        "background_color": "#ffffff",
+        "surface_color": "#f5f5f5",
+        "text_primary": "#212121",
+        "text_secondary": "#757575",
+        "border_color": "#e0e0e0",
+        "error_color": "#d32f2f",
+        "success_color": "#2e7d32",
+        "warning_color": "#f57c00"
+      },
+      "dark": {
+        "primary_color": "#90caf9",
+        "secondary_color": "#f48fb1",
+        "background_color": "#121212",
+        "surface_color": "#1e1e1e",
+        "text_primary": "#ffffff",
+        "text_secondary": "#b3b3b3",
+        "border_color": "#333333",
+        "error_color": "#f44336",
+        "success_color": "#4caf50",
+        "warning_color": "#ff9800"
+      }
+    },
+    "shortcuts": {
+      "ctrl+s": "export_midi",
+      "ctrl+f": "focus_search",
+      "ctrl+a": "select_all",
+      "delete": "delete_selected",
+      "space": "play_preview",
+      "escape": "close_modal"
+    }
+  }
+}

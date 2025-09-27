@@ -1,0 +1,140 @@
+{
+  "environment": {
+    "name": "chordmaster-env",
+    "description": "ChordMaster virtual environment configuration",
+    "version": "1.0.0",
+    "created_at": "2025-01-01T00:00:00Z"
+  },
+  "python": {
+    "version": "3.8+",
+    "requirements": [
+      "music21>=8.0.0",
+      "chromadb>=0.4.0",
+      "numpy>=1.21.0",
+      "matplotlib>=3.5.0",
+      "seaborn>=0.11.0"
+    ],
+    "optional_requirements": [
+      "fastapi>=0.100.0",
+      "uvicorn[standard]>=0.20.0",
+      "websockets>=10.0",
+      "pytest>=6.0.0",
+      "black>=22.0.0",
+      "flake8>=4.0.0"
+    ]
+  },
+  "conda": {
+    "enabled": true,
+    "channels": [
+      "conda-forge",
+      "defaults"
+    ],
+    "dependencies": [
+      "python=3.8",
+      "music21",
+      "chromadb",
+      "numpy",
+      "matplotlib",
+      "seaborn",
+      "pip"
+    ]
+  },
+  "pipenv": {
+    "enabled": true,
+    "python_version": "3.8",
+    "allow_prereleases": false
+  },
+  "venv": {
+    "enabled": true,
+    "with_pip": true,
+    "upgrade_deps": true
+  },
+  "virtualenv": {
+    "enabled": true,
+    "python": "python3",
+    "extra_args": []
+  },
+  "activation": {
+    "auto_detect": true,
+    "create_shortcuts": true,
+    "verify_installation": true,
+    "show_tips": true
+  },
+  "paths": {
+    "environment_dir": "./env",
+    "requirements_file": "./setup/requirements.txt",
+    "lock_file": "./env/requirements.lock",
+    "conda_env_file": "./env/environment.yml",
+    "pipfile": "./env/Pipfile"
+  },
+  "gui": {
+    "enable_gui_environment": false,
+    "gui_dependencies": [
+      "nodejs>=16.0.0",
+      "npm>=8.0.0"
+    ]
+  },
+  "development": {
+    "enable_dev_tools": false,
+    "dev_dependencies": [
+      "pytest>=6.0.0",
+      "pytest-cov>=2.0.0",
+      "black>=22.0.0",
+      "flake8>=4.0.0",
+      "mypy>=0.950",
+      "jupyter>=1.0.0"
+    ],
+    "lint_on_create": true,
+    "format_on_create": true
+  },
+  "docker": {
+    "enable_docker_environments": false,
+    "dockerfile_template": "./docker/Dockerfile.env",
+    "base_image": "python:3.8-slim"
+  },
+  "backup": {
+    "enabled": true,
+    "backup_dir": "./env/backups",
+    "max_backups": 5,
+    "backup_on_create": true
+  },
+  "validation": {
+    "verify_python_version": true,
+    "verify_dependencies": true,
+    "test_imports": [
+      "music21",
+      "chromadb",
+      "numpy"
+    ],
+    "test_basic_functionality": true
+  },
+  "tips": {
+    "show_activation_tips": true,
+    "show_usage_examples": true,
+    "show_troubleshooting": false
+  },
+  "troubleshooting": {
+    "common_issues": [
+      {
+        "problem": "ModuleNotFoundError",
+        "solution": "Run: pip install -r setup/requirements.txt",
+        "description": "Missing Python dependencies"
+      },
+      {
+        "problem": "ImportError",
+        "solution": "Run: python env/activate_env.py",
+        "description": "Environment not activated"
+      },
+      {
+        "problem": "PermissionError",
+        "solution": "Run: chmod +x env/activate_*.sh",
+        "description": "Missing execute permissions on activation scripts"
+      },
+      {
+        "problem": "CondaEnvironmentNotFoundError",
+        "solution": "Run: conda env list && conda create -n chordmaster-env python=3.8",
+        "description": "Conda environment not found"
+      }
+    ]
+  }
+}

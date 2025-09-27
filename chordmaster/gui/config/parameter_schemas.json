@@ -1,0 +1,542 @@
+{
+  "parameter_schemas": {
+    "version": "1.0.0",
+    "description": "Parameter definitions with validation rules for ChordMaster GUI",
+    "parameters": {
+      "length": {
+        "name": "length",
+        "type": "number",
+        "label": "Progression Length",
+        "description": "Number of chords in the generated progression",
+        "category": "generation",
+        "group": "basic",
+        "validation": {
+          "required": true,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64,
+          "default": 8,
+          "step": 1
+        },
+        "ui_config": {
+          "component": "slider",
+          "min_label": "Short",
+          "max_label": "Long",
+          "show_value": true,
+          "compact": false
+        },
+        "help_text": "Determines how many chords will be in your progression. Longer progressions are more complex but may be harder to work with.",
+        "dependencies": [],
+        "conditional_visibility": {
+          "visible": true,
+          "conditions": []
+        }
+      },
+      "complexity": {
+        "name": "complexity",
+        "type": "number",
+        "label": "Complexity Level",
+        "description": "Harmonic complexity of the progression (1-5)",
+        "category": "generation",
+        "group": "basic",
+        "validation": {
+          "required": true,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "default": 3,
+          "step": 1
+        },
+        "ui_config": {
+          "component": "slider",
+          "min_label": "Simple",
+          "max_label": "Complex",
+          "show_value": true,
+          "compact": false,
+          "marks": [
+            { "value": 1, "label": "Basic" },
+            { "value": 2, "label": "Easy" },
+            { "value": 3, "label": "Medium" },
+            { "value": 4, "label": "Advanced" },
+            { "value": 5, "label": "Expert" }
+          ]
+        },
+        "help_text": "Controls the harmonic sophistication. Level 1 uses only basic triads, while level 5 includes complex extended chords and advanced techniques.",
+        "dependencies": [],
+        "conditional_visibility": {
+          "visible": true,
+          "conditions": []
+        }
+      },
+      "key": {
+        "name": "key",
+        "type": "string",
+        "label": "Key",
+        "description": "Root note of the musical key",
+        "category": "generation",
+        "group": "basic",
+        "validation": {
+          "required": true,
+          "type": "enum",
+          "values": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+          "default": "C"
+        },
+        "ui_config": {
+          "component": "select",
+          "placeholder": "Select a key...",
+          "show_search": true,
+          "allow_clear": false,
+          "compact": false
+        },
+        "help_text": "The root note that defines the tonal center of your progression. This affects which chords will sound consonant.",
+        "dependencies": [],
+        "conditional_visibility": {
+          "visible": true,
+          "conditions": []
+        }
+      },
+      "mode": {
+        "name": "mode",
+        "type": "string",
+        "label": "Musical Mode",
+        "description": "Scale/mode for the progression",
+        "category": "generation",
+        "group": "basic",
+        "validation": {
+          "required": true,
+          "type": "enum",
+          "values": ["major", "minor", "dorian", "phrygian", "lydian", "mixolydian", "locrian", "harmonic_minor", "melodic_minor", "blues", "pentatonic"],
+          "default": "major"
+        },
+        "ui_config": {
+          "component": "select",
+          "placeholder": "Select a mode...",
+          "show_search": false,
+          "allow_clear": false,
+          "compact": false
+        },
+        "help_text": "The musical mode determines the scale and characteristic sound. Major and minor are most common, while others create different flavors.",
+        "dependencies": [],
+        "conditional_visibility": {
+          "visible": true,
+          "conditions": []
+        }
+      },
+      "randomness": {
+        "name": "randomness",
+        "type": "number",
+        "label": "Randomness Factor",
+        "description": "Balance between structure and creativity (0.0-1.0)",
+        "category": "generation",
+        "group": "basic",
+        "validation": {
+          "required": true,
+          "type": "float",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.5,
+          "step": 0.1
+        },
+        "ui_config": {
+          "component": "slider",
+          "min_label": "Structured",
+          "max_label": "Creative",
+          "show_value": true,
+          "compact": true
+        },
+        "help_text": "Controls the balance between predictable, structured progressions and more creative, unexpected ones.",
+        "dependencies": [],
+        "conditional_visibility": {
+          "visible": true,
+          "conditions": []
+        }
+      },
+      "tempo": {
+        "name": "tempo",
+        "type": "number",
+        "label": "Tempo (BPM)",
+        "description": "Playback tempo in beats per minute",
+        "category": "generation",
+        "group": "timing",
+        "validation": {
+          "required": false,
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 200,
+          "default": 120,
+          "step": 5
+        },
+        "ui_config": {
+          "component": "slider",
+          "min_label": "Slow",
+          "max_label": "Fast",
+          "show_value": true,
+          "compact": true
+        },
+        "help_text": "Sets the playback speed. This only affects generated MIDI files and preview playback.",
+        "dependencies": [],
+        "conditional_visibility": {
+          "visible": true,
+          "conditions": []
+        }
+      },
+      "time_signature": {
+        "name": "time_signature",
+        "type": "string",
+        "label": "Time Signature",
+        "description": "Rhythmic time signature",
+        "category": "generation",
+        "group": "timing",
+        "validation": {
+          "required": false,
+          "type": "enum",
+          "values": ["4/4", "3/4", "2/4", "6/8", "12/8", "5/4", "7/8"],
+          "default": "4/4"
+        },
+        "ui_config": {
+          "component": "select",
+          "placeholder": "Select time signature...",
+          "show_search": false,
+          "allow_clear": false,
+          "compact": false
+        },
+        "help_text": "The rhythmic meter of the progression. Most popular music uses 4/4.",
+        "dependencies": [],
+        "conditional_visibility": {
+          "visible": true,
+          "conditions": []
+        }
+      },
+      "enable_extensions": {
+        "name": "enable_extensions",
+        "type": "boolean",
+        "label": "Enable Chord Extensions",
+        "description": "Use extended chords (7th, 9th, 11th, 13th)",
+        "category": "harmony",
+        "group": "advanced",
+        "validation": {
+          "required": false,
+          "type": "boolean",
+          "default": false
+        },
+        "ui_config": {
+          "component": "switch",
+          "show_label": true,
+          "compact": false
+        },
+        "help_text": "When enabled, generates chords with extensions like 7th, 9th, 11th, and 13th chords for richer harmony.",
+        "dependencies": [],
+        "conditional_visibility": {
+          "visible": true,
+          "conditions": []
+        }
+      },
+      "preferred_extensions": {
+        "name": "preferred_extensions",
+        "type": "array",
+        "label": "Preferred Extensions",
+        "description": "Types of chord extensions to prefer",
+        "category": "harmony",
+        "group": "advanced",
+        "validation": {
+          "required": false,
+          "type": "array",
+          "items": {
+            "type": "enum",
+            "values": ["7", "maj7", "9", "11", "13", "sus2", "sus4", "add9", "6"]
+          },
+          "default": ["7", "maj7"],
+          "max_items": 5
+        },
+        "ui_config": {
+          "component": "multi_select",
+          "placeholder": "Select extensions...",
+          "show_search": true,
+          "allow_clear": true,
+          "compact": false
+        },
+        "help_text": "Choose which chord extensions to use when enabled. More extensions create richer but potentially more complex harmony.",
+        "dependencies": ["enable_extensions"],
+        "conditional_visibility": {
+          "visible": true,
+          "conditions": [
+            {
+              "field": "enable_extensions",
+              "operator": "equals",
+              "value": true
+            }
+          ]
+        }
+      },
+      "avoid_dissonance": {
+        "name": "avoid_dissonance",
+        "type": "boolean",
+        "label": "Avoid Dissonance",
+        "description": "Minimize dissonant chord transitions",
+        "category": "harmony",
+        "group": "advanced",
+        "validation": {
+          "required": false,
+          "type": "boolean",
+          "default": true
+        },
+        "ui_config": {
+          "component": "switch",
+          "show_label": true,
+          "compact": false
+        },
+        "help_text": "When enabled, avoids harsh dissonances between consecutive chords for smoother transitions.",
+        "dependencies": [],
+        "conditional_visibility": {
+          "visible": true,
+          "conditions": []
+        }
+      },
+      "voice_leading_strictness": {
+        "name": "voice_leading_strictness",
+        "type": "number",
+        "label": "Voice Leading Strictness",
+        "description": "How strictly to follow voice leading principles (0.0-1.0)",
+        "category": "harmony",
+        "group": "advanced",
+        "validation": {
+          "required": false,
+          "type": "float",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.7,
+          "step": 0.1
+        },
+        "ui_config": {
+          "component": "slider",
+          "min_label": "Loose",
+          "max_label": "Strict",
+          "show_value": true,
+          "compact": true
+        },
+        "help_text": "Controls how closely chords follow proper voice leading. Higher values create smoother individual note transitions.",
+        "dependencies": [],
+        "conditional_visibility": {
+          "visible": true,
+          "conditions": []
+        }
+      },
+      "rhythm_complexity": {
+        "name": "rhythm_complexity",
+        "type": "number",
+        "label": "Rhythm Complexity",
+        "description": "Complexity of rhythmic patterns (1-5)",
+        "category": "rhythm",
+        "group": "advanced",
+        "validation": {
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "default": 2,
+          "step": 1
+        },
+        "ui_config": {
+          "component": "slider",
+          "min_label": "Simple",
+          "max_label": "Complex",
+          "show_value": true,
+          "compact": false,
+          "marks": [
+            { "value": 1, "label": "Basic" },
+            { "value": 2, "label": "Moderate" },
+            { "value": 3, "label": "Varied" },
+            { "value": 4, "label": "Complex" },
+            { "value": 5, "label": "Intricate" }
+          ]
+        },
+        "help_text": "Controls the rhythmic variation and complexity of the generated progressions.",
+        "dependencies": [],
+        "conditional_visibility": {
+          "visible": true,
+          "conditions": []
+        }
+      },
+      "syncopation_level": {
+        "name": "syncopation_level",
+        "type": "number",
+        "label": "Syncopation Level",
+        "description": "Amount of syncopation in rhythms (0.0-1.0)",
+        "category": "rhythm",
+        "group": "advanced",
+        "validation": {
+          "required": false,
+          "type": "float",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.3,
+          "step": 0.1
+        },
+        "ui_config": {
+          "component": "slider",
+          "min_label": "Straight",
+          "max_label": "Syncopated",
+          "show_value": true,
+          "compact": true
+        },
+        "help_text": "Controls how much the rhythm emphasizes off-beats and creates groove.",
+        "dependencies": [],
+        "conditional_visibility": {
+          "visible": true,
+          "conditions": []
+        }
+      },
+      "groove_template": {
+        "name": "groove_template",
+        "type": "string",
+        "label": "Groove Template",
+        "description": "Rhythmic groove style",
+        "category": "rhythm",
+        "group": "advanced",
+        "validation": {
+          "required": false,
+          "type": "enum",
+          "values": ["straight", "swing", "shuffle", "funk", "latin", "reggae", "rock", "ballad"],
+          "default": "straight"
+        },
+        "ui_config": {
+          "component": "select",
+          "placeholder": "Select groove...",
+          "show_search": false,
+          "allow_clear": false,
+          "compact": false
+        },
+        "help_text": "Sets the overall rhythmic feel and groove of the progression.",
+        "dependencies": [],
+        "conditional_visibility": {
+          "visible": true,
+          "conditions": []
+        }
+      },
+      "similarity_threshold": {
+        "name": "similarity_threshold",
+        "type": "number",
+        "label": "Similarity Threshold",
+        "description": "Minimum similarity score for results (0.0-1.0)",
+        "category": "search",
+        "group": "filtering",
+        "validation": {
+          "required": false,
+          "type": "float",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.3,
+          "step": 0.01
+        },
+        "ui_config": {
+          "component": "slider",
+          "min_label": "Low",
+          "max_label": "High",
+          "show_value": true,
+          "compact": true,
+          "precision": 2
+        },
+        "help_text": "Sets the minimum similarity score for search results. Higher values return more similar progressions.",
+        "dependencies": [],
+        "conditional_visibility": {
+          "visible": true,
+          "conditions": []
+        }
+      },
+      "max_results": {
+        "name": "max_results",
+        "type": "number",
+        "label": "Maximum Results",
+        "description": "Maximum number of results to return",
+        "category": "search",
+        "group": "filtering",
+        "validation": {
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "default": 50,
+          "step": 10
+        },
+        "ui_config": {
+          "component": "slider",
+          "min_label": "Few",
+          "max_label": "Many",
+          "show_value": true,
+          "compact": true
+        },
+        "help_text": "Limits the number of results returned from similarity searches.",
+        "dependencies": [],
+        "conditional_visibility": {
+          "visible": true,
+          "conditions": []
+        }
+      },
+      "search_algorithm": {
+        "name": "search_algorithm",
+        "type": "string",
+        "label": "Search Algorithm",
+        "description": "Algorithm used for similarity calculation",
+        "category": "search",
+        "group": "advanced",
+        "validation": {
+          "required": false,
+          "type": "enum",
+          "values": ["cosine", "euclidean", "manhattan", "jaccard", "chroma_correlation"],
+          "default": "cosine"
+        },
+        "ui_config": {
+          "component": "select",
+          "placeholder": "Select algorithm...",
+          "show_search": false,
+          "allow_clear": false,
+          "compact": false
+        },
+        "help_text": "Different algorithms may find different types of similarities. Cosine is generally recommended.",
+        "dependencies": [],
+        "conditional_visibility": {
+          "visible": true,
+          "conditions": []
+        }
+      }
+    },
+    "parameter_groups": {
+      "basic": {
+        "name": "basic",
+        "label": "Basic Parameters",
+        "description": "Essential parameters for chord generation",
+        "order": 1,
+        "collapsible": false,
+        "default_expanded": true,
+        "parameters": ["length", "complexity", "key", "mode", "randomness"]
+      },
+      "timing": {
+        "name": "timing",
+        "label": "Timing & Rhythm",
+        "description": "Parameters controlling tempo and rhythm",
+        "order": 2,
+        "collapsible": true,
+        "default_expanded": false,
+        "parameters": ["tempo", "time_signature"]
+      },
+      "advanced": {
+        "name": "advanced",
+        "label": "Advanced Settings",
+        "description": "Advanced harmonic and rhythmic settings",
+        "order": 3,
+        "collapsible": true,
+        "default_expanded": false,
+        "parameters": ["rhythm_complexity", "syncopation_level", "groove_template"]
+      },
+      "filtering": {
+        "name": "filtering",
+        "label": "Search & Filtering",
+        "description": "Parameters for controlling search and filtering",
+        "order": 4,
+        "collapsible": true,
+        "default_expanded": true,
+        "parameters": ["similarity_threshold", "max_results", "search_algorithm"]
+      }
+    }
+  }
+}

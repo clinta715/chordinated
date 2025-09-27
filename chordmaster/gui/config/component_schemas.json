@@ -1,0 +1,350 @@
+{
+  "component_schemas": {
+    "version": "1.0.0",
+    "description": "Reusable UI component definitions for ChordMaster GUI",
+    "components": {
+      "slider": {
+        "name": "slider",
+        "type": "input",
+        "category": "control",
+        "description": "Numeric slider control with range",
+        "props": {
+          "min": { "type": "number", "required": true, "description": "Minimum value" },
+          "max": { "type": "number", "required": true, "description": "Maximum value" },
+          "step": { "type": "number", "default": 1, "description": "Step increment" },
+          "defaultValue": { "type": "number", "required": true, "description": "Default value" },
+          "value": { "type": "number", "description": "Current value" },
+          "onChange": { "type": "function", "required": true, "description": "Change handler" },
+          "disabled": { "type": "boolean", "default": false, "description": "Disabled state" },
+          "showValue": { "type": "boolean", "default": true, "description": "Show current value" },
+          "showLabels": { "type": "boolean", "default": true, "description": "Show min/max labels" },
+          "minLabel": { "type": "string", "description": "Label for minimum value" },
+          "maxLabel": { "type": "string", "description": "Label for maximum value" },
+          "vertical": { "type": "boolean", "default": false, "description": "Vertical orientation" },
+          "size": { "type": "string", "enum": ["small", "medium", "large"], "default": "medium", "description": "Slider size" },
+          "color": { "type": "string", "enum": ["primary", "secondary", "success", "warning", "error"], "default": "primary", "description": "Slider color" },
+          "marks": { "type": "array", "description": "Mark points on slider", "items": { "type": "object", "props": { "value": "number", "label": "string" } } },
+          "tooltip": { "type": "boolean", "default": true, "description": "Show tooltip with value" },
+          "precision": { "type": "number", "default": 0, "description": "Decimal precision" }
+        },
+        "events": {
+          "onChange": { "description": "Fired when value changes", "parameters": ["value"] },
+          "onChangeStart": { "description": "Fired when user starts dragging", "parameters": ["value"] },
+          "onChangeEnd": { "description": "Fired when user stops dragging", "parameters": ["value"] }
+        },
+        "styling": {
+          "width": { "type": "string", "default": "100%", "description": "Component width" },
+          "height": { "type": "string", "description": "Component height (for vertical)" },
+          "margin": { "type": "string", "default": "8px 0", "description": "CSS margin" },
+          "padding": { "type": "string", "default": "0", "description": "CSS padding" }
+        }
+      },
+      "select": {
+        "name": "select",
+        "type": "input",
+        "category": "control",
+        "description": "Dropdown selection control",
+        "props": {
+          "options": { "type": "array", "required": true, "description": "Available options", "items": { "type": "string" } },
+          "defaultValue": { "type": ["string", "number"], "required": true, "description": "Default selected value" },
+          "value": { "type": ["string", "number"], "description": "Currently selected value" },
+          "onChange": { "type": "function", "required": true, "description": "Change handler" },
+          "disabled": { "type": "boolean", "default": false, "description": "Disabled state" },
+          "placeholder": { "type": "string", "description": "Placeholder text" },
+          "multiple": { "type": "boolean", "default": false, "description": "Allow multiple selections" },
+          "showSearch": { "type": "boolean", "default": false, "description": "Enable search/filtering" },
+          "allowClear": { "type": "boolean", "default": false, "description": "Show clear button" },
+          "size": { "type": "string", "enum": ["small", "medium", "large"], "default": "medium", "description": "Select size" },
+          "variant": { "type": "string", "enum": ["outlined", "filled", "standard"], "default": "outlined", "description": "Visual variant" },
+          "color": { "type": "string", "enum": ["primary", "secondary", "success", "warning", "error"], "default": "primary", "description": "Select color" },
+          "loading": { "type": "boolean", "default": false, "description": "Loading state" },
+          "error": { "type": "boolean", "default": false, "description": "Error state" }
+        },
+        "events": {
+          "onChange": { "description": "Fired when selection changes", "parameters": ["value"] },
+          "onSearch": { "description": "Fired when user searches", "parameters": ["searchText"] },
+          "onClear": { "description": "Fired when selection is cleared", "parameters": [] }
+        },
+        "styling": {
+          "width": { "type": "string", "default": "100%", "description": "Component width" },
+          "margin": { "type": "string", "default": "8px 0", "description": "CSS margin" },
+          "padding": { "type": "string", "default": "0", "description": "CSS padding" }
+        }
+      },
+      "multi_select": {
+        "name": "multi_select",
+        "type": "input",
+        "category": "control",
+        "description": "Multi-selection control with checkboxes",
+        "props": {
+          "options": { "type": "array", "required": true, "description": "Available options", "items": { "type": "string" } },
+          "defaultValue": { "type": "array", "required": true, "description": "Default selected values", "items": { "type": "string" } },
+          "value": { "type": "array", "description": "Currently selected values", "items": { "type": "string" } },
+          "onChange": { "type": "function", "required": true, "description": "Change handler" },
+          "disabled": { "type": "boolean", "default": false, "description": "Disabled state" },
+          "placeholder": { "type": "string", "description": "Placeholder text" },
+          "showSearch": { "type": "boolean", "default": true, "description": "Enable search/filtering" },
+          "showSelectAll": { "type": "boolean", "default": true, "description": "Show select all option" },
+          "maxItems": { "type": "number", "description": "Maximum number of selections" },
+          "size": { "type": "string", "enum": ["small", "medium", "large"], "default": "medium", "description": "Select size" },
+          "variant": { "type": "string", "enum": ["outlined", "filled"], "default": "outlined", "description": "Visual variant" },
+          "color": { "type": "string", "enum": ["primary", "secondary", "success", "warning", "error"], "default": "primary", "description": "Select color" }
+        },
+        "events": {
+          "onChange": { "description": "Fired when selection changes", "parameters": ["values"] },
+          "onSearch": { "description": "Fired when user searches", "parameters": ["searchText"] },
+          "onSelectAll": { "description": "Fired when select all is clicked", "parameters": ["selected"] }
+        },
+        "styling": {
+          "width": { "type": "string", "default": "100%", "description": "Component width" },
+          "height": { "type": "string", "default": "auto", "description": "Component height" },
+          "margin": { "type": "string", "default": "8px 0", "description": "CSS margin" },
+          "padding": { "type": "string", "default": "0", "description": "CSS padding" }
+        }
+      },
+      "switch": {
+        "name": "switch",
+        "type": "input",
+        "category": "control",
+        "description": "Toggle switch control",
+        "props": {
+          "defaultChecked": { "type": "boolean", "required": true, "description": "Default checked state" },
+          "checked": { "type": "boolean", "description": "Current checked state" },
+          "onChange": { "type": "function", "required": true, "description": "Change handler" },
+          "disabled": { "type": "boolean", "default": false, "description": "Disabled state" },
+          "size": { "type": "string", "enum": ["small", "medium", "large"], "default": "medium", "description": "Switch size" },
+          "color": { "type": "string", "enum": ["primary", "secondary", "success", "warning", "error"], "default": "primary", "description": "Switch color" },
+          "label": { "type": "string", "description": "Label text" },
+          "showLabel": { "type": "boolean", "default": true, "description": "Show label" },
+          "labelPosition": { "type": "string", "enum": ["start", "end"], "default": "end", "description": "Label position" }
+        },
+        "events": {
+          "onChange": { "description": "Fired when switch is toggled", "parameters": ["checked"] }
+        },
+        "styling": {
+          "margin": { "type": "string", "default": "8px 0", "description": "CSS margin" },
+          "padding": { "type": "string", "default": "0", "description": "CSS padding" }
+        }
+      },
+      "range_slider": {
+        "name": "range_slider",
+        "type": "input",
+        "category": "control",
+        "description": "Dual-handle range slider control",
+        "props": {
+          "min": { "type": "number", "required": true, "description": "Minimum value" },
+          "max": { "type": "number", "required": true, "description": "Maximum value" },
+          "step": { "type": "number", "default": 1, "description": "Step increment" },
+          "defaultValue": { "type": "array", "required": true, "description": "Default range values", "items": { "type": "number" } },
+          "value": { "type": "array", "description": "Current range values", "items": { "type": "number" } },
+          "onChange": { "type": "function", "required": true, "description": "Change handler" },
+          "disabled": { "type": "boolean", "default": false, "description": "Disabled state" },
+          "showValue": { "type": "boolean", "default": true, "description": "Show current values" },
+          "minLabel": { "type": "string", "description": "Label for minimum value" },
+          "maxLabel": { "type": "string", "description": "Label for maximum value" },
+          "vertical": { "type": "boolean", "default": false, "description": "Vertical orientation" },
+          "size": { "type": "string", "enum": ["small", "medium", "large"], "default": "medium", "description": "Slider size" },
+          "color": { "type": "string", "enum": ["primary", "secondary", "success", "warning", "error"], "default": "primary", "description": "Slider color" },
+          "marks": { "type": "array", "description": "Mark points on slider", "items": { "type": "object", "props": { "value": "number", "label": "string" } } },
+          "tooltip": { "type": "boolean", "default": true, "description": "Show tooltip with values" },
+          "precision": { "type": "number", "default": 0, "description": "Decimal precision" }
+        },
+        "events": {
+          "onChange": { "description": "Fired when range changes", "parameters": ["values"] },
+          "onChangeStart": { "description": "Fired when user starts dragging", "parameters": ["values"] },
+          "onChangeEnd": { "description": "Fired when user stops dragging", "parameters": ["values"] }
+        },
+        "styling": {
+          "width": { "type": "string", "default": "100%", "description": "Component width" },
+          "height": { "type": "string", "description": "Component height (for vertical)" },
+          "margin": { "type": "string", "default": "8px 0", "description": "CSS margin" },
+          "padding": { "type": "string", "default": "0", "description": "CSS padding" }
+        }
+      },
+      "button": {
+        "name": "button",
+        "type": "action",
+        "category": "control",
+        "description": "Interactive button component",
+        "props": {
+          "children": { "type": "string", "required": true, "description": "Button text content" },
+          "onClick": { "type": "function", "required": true, "description": "Click handler" },
+          "disabled": { "type": "boolean", "default": false, "description": "Disabled state" },
+          "loading": { "type": "boolean", "default": false, "description": "Loading state" },
+          "variant": { "type": "string", "enum": ["text", "outlined", "contained", "fab", "icon"], "default": "contained", "description": "Button style variant" },
+          "size": { "type": "string", "enum": ["small", "medium", "large"], "default": "medium", "description": "Button size" },
+          "color": { "type": "string", "enum": ["primary", "secondary", "success", "warning", "error", "info"], "default": "primary", "description": "Button color" },
+          "fullWidth": { "type": "boolean", "default": false, "description": "Full width button" },
+          "icon": { "type": "string", "description": "Icon name" },
+          "iconPosition": { "type": "string", "enum": ["start", "end"], "default": "start", "description": "Icon position" },
+          "href": { "type": "string", "description": "Link URL" },
+          "type": { "type": "string", "enum": ["button", "submit", "reset"], "default": "button", "description": "Button type" }
+        },
+        "events": {
+          "onClick": { "description": "Fired when button is clicked", "parameters": ["event"] },
+          "onMouseEnter": { "description": "Fired when mouse enters button", "parameters": ["event"] },
+          "onMouseLeave": { "description": "Fired when mouse leaves button", "parameters": ["event"] }
+        },
+        "styling": {
+          "width": { "type": "string", "description": "Component width" },
+          "height": { "type": "string", "description": "Component height" },
+          "margin": { "type": "string", "default": "8px 0", "description": "CSS margin" },
+          "padding": { "type": "string", "default": "8px 16px", "description": "CSS padding" },
+          "borderRadius": { "type": "string", "default": "4px", "description": "Border radius" }
+        }
+      },
+      "accordion": {
+        "name": "accordion",
+        "type": "layout",
+        "category": "container",
+        "description": "Collapsible content container",
+        "props": {
+          "title": { "type": "string", "required": true, "description": "Accordion title" },
+          "children": { "type": "any", "required": true, "description": "Accordion content" },
+          "defaultExpanded": { "type": "boolean", "default": false, "description": "Initially expanded" },
+          "expanded": { "type": "boolean", "description": "Current expanded state" },
+          "onChange": { "type": "function", "description": "Expansion change handler" },
+          "disabled": { "type": "boolean", "default": false, "description": "Disabled state" },
+          "variant": { "type": "string", "enum": ["standard", "outlined", "elevation"], "default": "standard", "description": "Visual variant" },
+          "elevation": { "type": "number", "default": 1, "description": "Shadow elevation" },
+          "square": { "type": "boolean", "default": false, "description": "Square corners" },
+          "icon": { "type": "string", "description": "Custom expand icon" },
+          "iconPosition": { "type": "string", "enum": ["start", "end"], "default": "end", "description": "Icon position" }
+        },
+        "events": {
+          "onChange": { "description": "Fired when expansion state changes", "parameters": ["expanded"] }
+        },
+        "styling": {
+          "margin": { "type": "string", "default": "8px 0", "description": "CSS margin" },
+          "borderRadius": { "type": "string", "default": "4px", "description": "Border radius" }
+        }
+      },
+      "card": {
+        "name": "card",
+        "type": "layout",
+        "category": "container",
+        "description": "Material design card container",
+        "props": {
+          "children": { "type": "any", "required": true, "description": "Card content" },
+          "title": { "type": "string", "description": "Card title" },
+          "subtitle": { "type": "string", "description": "Card subtitle" },
+          "avatar": { "type": "any", "description": "Card avatar/icon" },
+          "actions": { "type": "any", "description": "Card action buttons" },
+          "variant": { "type": "string", "enum": ["outlined", "elevation", "filled"], "default": "elevation", "description": "Card variant" },
+          "elevation": { "type": "number", "default": 1, "description": "Shadow elevation" },
+          "padding": { "type": "string", "default": "16px", "description": "Card padding" },
+          "onClick": { "type": "function", "description": "Card click handler" },
+          "hoverable": { "type": "boolean", "default": false, "description": "Hover effect" },
+          "selected": { "type": "boolean", "default": false, "description": "Selected state" }
+        },
+        "events": {
+          "onClick": { "description": "Fired when card is clicked", "parameters": ["event"] }
+        },
+        "styling": {
+          "width": { "type": "string", "default": "100%", "description": "Card width" },
+          "minHeight": { "type": "string", "description": "Minimum height" },
+          "margin": { "type": "string", "default": "8px", "description": "CSS margin" },
+          "borderRadius": { "type": "string", "default": "8px", "description": "Border radius" }
+        }
+      },
+      "progress": {
+        "name": "progress",
+        "type": "feedback",
+        "category": "display",
+        "description": "Progress indicator component",
+        "props": {
+          "value": { "type": "number", "required": true, "description": "Progress value (0-100)" },
+          "variant": { "type": "string", "enum": ["determinate", "indeterminate"], "default": "determinate", "description": "Progress variant" },
+          "color": { "type": "string", "enum": ["primary", "secondary", "success", "warning", "error"], "default": "primary", "description": "Progress color" },
+          "size": { "type": "string", "enum": ["small", "medium", "large"], "default": "medium", "description": "Progress size" },
+          "thickness": { "type": "number", "default": 3.6, "description": "Progress thickness" },
+          "showPercentage": { "type": "boolean", "default": false, "description": "Show percentage text" },
+          "label": { "type": "string", "description": "Progress label" },
+          "buffer": { "type": "number", "description": "Buffer value for determinate variant" }
+        },
+        "styling": {
+          "width": { "type": "string", "default": "100%", "description": "Component width" },
+          "height": { "type": "string", "default": "4px", "description": "Component height" },
+          "margin": { "type": "string", "default": "8px 0", "description": "CSS margin" }
+        }
+      },
+      "file_upload_zone": {
+        "name": "file_upload_zone",
+        "type": "input",
+        "category": "specialized",
+        "description": "Drag-and-drop file upload area",
+        "props": {
+          "onFilesAdded": { "type": "function", "required": true, "description": "File selection handler" },
+          "acceptedTypes": { "type": "array", "default": [".mid", ".midi"], "description": "Accepted file types", "items": { "type": "string" } },
+          "maxFiles": { "type": "number", "default": 10, "description": "Maximum number of files" },
+          "maxFileSize": { "type": "number", "default": 10485760, "description": "Max file size in bytes" },
+          "disabled": { "type": "boolean", "default": false, "description": "Disabled state" },
+          "showPreview": { "type": "boolean", "default": true, "description": "Show file previews" },
+          "allowMultiple": { "type": "boolean", "default": true, "description": "Allow multiple files" },
+          "height": { "type": "string", "default": "200px", "description": "Drop zone height" },
+          "borderStyle": { "type": "string", "default": "dashed", "description": "Border style" },
+          "activeColor": { "type": "string", "default": "primary", "description": "Active state color" }
+        },
+        "events": {
+          "onFilesAdded": { "description": "Fired when files are selected", "parameters": ["files"] },
+          "onDragEnter": { "description": "Fired when drag enters zone", "parameters": [] },
+          "onDragLeave": { "description": "Fired when drag leaves zone", "parameters": [] },
+          "onError": { "description": "Fired when error occurs", "parameters": ["error"] }
+        },
+        "styling": {
+          "width": { "type": "string", "default": "100%", "description": "Component width" },
+          "height": { "type": "string", "default": "200px", "description": "Component height" },
+          "borderRadius": { "type": "string", "default": "8px", "description": "Border radius" }
+        }
+      }
+    },
+    "component_categories": {
+      "control": {
+        "name": "Control Components",
+        "description": "Interactive form and input components",
+        "components": ["slider", "select", "multi_select", "switch", "range_slider", "button"]
+      },
+      "layout": {
+        "name": "Layout Components",
+        "description": "Structural and container components",
+        "components": ["accordion", "card"]
+      },
+      "display": {
+        "name": "Display Components",
+        "description": "Read-only display components",
+        "components": ["progress"]
+      },
+      "specialized": {
+        "name": "Specialized Components",
+        "description": "Domain-specific components",
+        "components": ["file_upload_zone"]
+      }
+    },
+    "component_dependencies": {
+      "multi_select": ["select"],
+      "range_slider": ["slider"],
+      "file_upload_zone": ["button"]
+    },
+    "default_props": {
+      "slider": {
+        "showValue": true,
+        "color": "primary",
+        "size": "medium"
+      },
+      "select": {
+        "variant": "outlined",
+        "color": "primary",
+        "size": "medium"
+      },
+      "button": {
+        "variant": "contained",
+        "color": "primary",
+        "size": "medium"
+      },
+      "card": {
+        "variant": "elevation",
+        "elevation": 1
+      }
+    }
+  }
+}

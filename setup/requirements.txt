@@ -1,0 +1,20 @@
+# Core Dependencies
+music21>=8.0.0          # MIDI processing and music theory
+chromadb>=0.4.0         # Vector database and similarity search
+numpy>=1.21.0           # Numerical computations
+requests>=2.31.0          # HTTP client for embeddings
+aiohttp>=3.9.0            # Async HTTP client for embeddings
+jsonschema>=4.19.0        # Configuration validation
+qdrant-client>=1.7.0      # Qdrant vector database backend
+psutil>=5.9.0             # System monitoring for validation script
+
+# Optional Dependencies (for enhanced functionality)
+matplotlib>=3.5.0       # Visualization (optional)
+seaborn>=0.11.0         # Advanced plotting (optional)
+
+# Development Dependencies
+pytest>=6.0.0           # Unit testing
+pytest-cov>=2.0.0       # Test coverage
+black>=22.0.0           # Code formatting
+flake8>=4.0.0           # Linting
+mypy>=0.950             # Type checking

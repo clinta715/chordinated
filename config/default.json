@@ -1,0 +1,25 @@
+{
+  "global": {},
+  "tools": {
+    "chord_generator": {
+      "key": "C",
+      "mode": "major",
+      "length": 8,
+      "complexity": 3,
+      "randomness": 0.5,
+      "output_format": "midi"
+    },
+    "vectorizer": {
+      "output_format": "json",
+      "vector_type": "chroma",
+      "window_size": 8,
+      "hop_length": 4
+    },
+    "database": {
+      "database_path": "~/.chordmaster/vectors",
+      "operation": "search",
+      "similarity_threshold": 0.7,
+      "max_results": 10
+    }
+  }
+}

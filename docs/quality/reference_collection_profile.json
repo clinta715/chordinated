@@ -1,0 +1,147 @@
+{
+  "totals": {
+    "file_count": 3620
+  },
+  "distributions": {
+    "keys_modes": {
+      "C major": 1610,
+      "C minor": 16,
+      "Unknown Unknown": 1846,
+      "B major": 32,
+      "F minor": 38,
+      "B minor": 52,
+      "G minor": 6,
+      "D minor": 5,
+      "A minor": 8,
+      "G major": 2,
+      "E minor": 5
+    },
+    "tempos_bpm_histogram": {
+      "60-79": 0,
+      "80-99": 0,
+      "100-119": 0,
+      "120-139": 3620,
+      "140+": 0
+    },
+    "time_signatures": {
+      "4/4": 3620
+    },
+    "lengths_measures_buckets": {
+      "1-4": 2199,
+      "5-8": 209,
+      "9-16": 345,
+      "17-32": 372,
+      "33+": 495
+    }
+  },
+  "stats": {
+    "tempos": {
+      "min": 120.0,
+      "max": 120.0,
+      "mean": 120.0,
+      "median": 120.0,
+      "std": 0.0
+    },
+    "lengths_seconds": {
+      "min": 0.0,
+      "max": 46592.19583333333,
+      "mean": 227.6468093922652,
+      "median": 0.9208333333333333,
+      "std": 1470.887613268769
+    }
+  },
+  "gaps": [
+    {
+      "type": "key_mode",
+      "key_mode": "C minor",
+      "count": 16,
+      "percentage": 0.4419889502762431,
+      "details": "Low representation: 16 files (0.4%)"
+    },
+    {
+      "type": "key_mode",
+      "key_mode": "B major",
+      "count": 32,
+      "percentage": 0.8839779005524862,
+      "details": "Low representation: 32 files (0.9%)"
+    },
+    {
+      "type": "key_mode",
+      "key_mode": "F minor",
+      "count": 38,
+      "percentage": 1.0497237569060773,
+      "details": "Low representation: 38 files (1.0%)"
+    },
+    {
+      "type": "key_mode",
+      "key_mode": "B minor",
+      "count": 52,
+      "percentage": 1.4364640883977902,
+      "details": "Low representation: 52 files (1.4%)"
+    },
+    {
+      "type": "key_mode",
+      "key_mode": "G minor",
+      "count": 6,
+      "percentage": 0.16574585635359115,
+      "details": "Low representation: 6 files (0.2%)"
+    },
+    {
+      "type": "key_mode",
+      "key_mode": "D minor",
+      "count": 5,
+      "percentage": 0.13812154696132597,
+      "details": "Low representation: 5 files (0.1%)"
+    },
+    {
+      "type": "key_mode",
+      "key_mode": "A minor",
+      "count": 8,
+      "percentage": 0.22099447513812154,
+      "details": "Low representation: 8 files (0.2%)"
+    },
+    {
+      "type": "key_mode",
+      "key_mode": "G major",
+      "count": 2,
+      "percentage": 0.055248618784530384,
+      "details": "Low representation: 2 files (0.1%)"
+    },
+    {
+      "type": "key_mode",
+      "key_mode": "E minor",
+      "count": 5,
+      "percentage": 0.13812154696132597,
+      "details": "Low representation: 5 files (0.1%)"
+    },
+    {
+      "type": "tempo_bucket",
+      "bucket": "60-79",
+      "count": 0,
+      "details": "Tempo desert: no files in 60-79 BPM range"
+    },
+    {
+      "type": "tempo_bucket",
+      "bucket": "80-99",
+      "count": 0,
+      "details": "Tempo desert: no files in 80-99 BPM range"
+    },
+    {
+      "type": "tempo_bucket",
+      "bucket": "100-119",
+      "count": 0,
+      "details": "Tempo desert: no files in 100-119 BPM range"
+    },
+    {
+      "type": "tempo_bucket",
+      "bucket": "140+",
+      "count": 0,
+      "details": "Tempo desert: no files in 140+ BPM range"
+    },
+    {
+      "type": "length_outliers",
+      "count": 440,
+      "details": "Length outliers detected: 440 files with extreme length values"
+    }
+  ]
+}
